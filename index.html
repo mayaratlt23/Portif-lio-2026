@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mayara Almeida - Desenvolvedora Front End</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #FF6B8B;
+            --secondary: #6B5BFF;
+            --accent: #5BFF9D;
+            --light: #FFF5F7;
+            --dark: #333333;
+            --gray: #f0f0f0;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            --radius: 15px;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header e Navegação - RESPONSIVO */
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 20px 0;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 28px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo i {
+            margin-right: 10px;
+            color: var(--accent);
+        }
+        
+        /* Menu Desktop */
+        .desktop-nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        .desktop-nav li {
+            margin-left: 30px;
+        }
+        
+        .desktop-nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 18px;
+            transition: color 0.3s;
+        }
+        
+        .desktop-nav a:hover {
+            color: var(--accent);
+        }
+        
+        /* Menu Mobile */
+        .mobile-nav-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 28px;
+            cursor: pointer;
+            padding: 5px;
+        }
+        
+        .mobile-nav {
+            display: none;
+            position: fixed;
+            top: 80px;
+            left: 0;
+            width: 100%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            padding: 20px;
+            box-shadow: var(--shadow);
+            z-index: 99;
+            transform: translateY(-100%);
+            transition: transform 0.3s ease;
+        }
+        
+        .mobile-nav.active {
+            transform: translateY(0);
+        }
+        
+        .mobile-nav ul {
+            list-style: none;
+            text-align: center;
+        }
+        
+        .mobile-nav li {
+            margin-bottom: 20px;
+        }
+        
+        .mobile-nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 20px;
+            display: block;
+            padding: 10px;
+            transition: color 0.3s;
+        }
+        
+        .mobile-nav a:hover {
+            color: var(--accent);
+        }
+        
+        /* Hero Section - RESPONSIVO */
+        .hero {
+            padding: 80px 0 40px;
+            text-align: center;
+            background: linear-gradient(to bottom, rgba(255, 107, 139, 0.1), rgba(107, 91, 255, 0.05));
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: "";
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background-color: var(--accent);
+            border-radius: 50%;
+            top: -150px;
+            right: -100px;
+            opacity: 0.2;
+            z-index: 0;
+        }
+        
+        .hero::after {
+            content: "";
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            background-color: var(--secondary);
+            border-radius: 50%;
+            bottom: -100px;
+            left: -80px;
+            opacity: 0.2;
+            z-index: 0;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            padding: 0 10px;
+        }
+        
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            color: var(--dark);
+        }
+        
+        .hero h1 span {
+            color: var(--primary);
+            text-shadow: 2px 2px 0 var(--accent);
+        }
+        
+        .hero p {
+            font-size: 20px;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            color: #555;
+        }
+        
+        .highlight {
+            background-color: var(--accent);
+            padding: 5px 10px;
+            border-radius: 5px;
+            color: var(--dark);
+            font-weight: 600;
+        }
+        
+        /* Projetos Section - RESPONSIVO */
+        .projects {
+            padding: 60px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 36px;
+            margin-bottom: 50px;
+            color: var(--dark);
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: "";
+            position: absolute;
+            width: 100px;
+            height: 5px;
+            background-color: var(--primary);
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 5px;
+        }
+        
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 30px;
+        }
+        
+        .project-card {
+            background-color: white;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s, box-shadow 0.3s;
+            position: relative;
+        }
+        
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+        
+        .project-image {
+            height: 200px;
+            overflow: hidden;
+        }
+        
+        .project-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .project-card:hover .project-image img {
+            transform: scale(1.05);
+        }
+        
+        .project-content {
+            padding: 25px;
+        }
+        
+        .project-title {
+            font-size: 24px;
+            margin-bottom: 15px;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+        }
+        
+        .project-title i {
+            margin-right: 10px;
+            color: var(--primary);
+        }
+        
+        .project-description {
+            color: #666;
+            margin-bottom: 20px;
+        }
+        
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .tag {
+            background-color: var(--gray);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+        
+        .tag:nth-child(1) {
+            background-color: rgba(255, 107, 139, 0.2);
+            color: var(--primary);
+        }
+        
+        .tag:nth-child(2) {
+            background-color: rgba(107, 91, 255, 0.2);
+            color: var(--secondary);
+        }
+        
+        .project-link {
+            display: inline-block;
+            background-color: var(--primary);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background-color 0.3s, transform 0.3s;
+        }
+        
+        .project-link:hover {
+            background-color: var(--secondary);
+            transform: scale(1.05);
+        }
+        
+        /* Footer - RESPONSIVO */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 40px 0 20px;
+            text-align: center;
+        }
+        
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .footer-content h2 {
+            font-size: 28px;
+            margin-bottom: 15px;
+        }
+        
+        .footer-content p {
+            margin-bottom: 25px;
+            max-width: 600px;
+            padding: 0 15px;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 25px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            font-size: 22px;
+            transition: background-color 0.3s, transform 0.3s;
+        }
+        
+        .social-links a:hover {
+            background-color: var(--primary);
+            transform: translateY(-5px);
+        }
+        
+        .copyright {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            width: 100%;
+            font-size: 14px;
+            color: #aaa;
+        }
+        
+        /* RESPONSIVIDADE MELHORADA */
+        
+        /* Tablets (768px a 1024px) */
+        @media (max-width: 1024px) {
+            .hero h1 {
+                font-size: 40px;
+            }
+            
+            .hero p {
+                font-size: 19px;
+                padding: 0 20px;
+            }
+            
+            .projects-grid {
+                grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+                gap: 25px;
+            }
+        }
+        
+        /* Tablets Pequenos (576px a 768px) */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: row;
+                justify-content: space-between;
+            }
+            
+            .desktop-nav {
+                display: none;
+            }
+            
+            .mobile-nav-toggle {
+                display: block;
+            }
+            
+            .mobile-nav {
+                display: block;
+            }
+            
+            .hero {
+                padding: 60px 0 30px;
+            }
+            
+            .hero h1 {
+                font-size: 34px;
+            }
+            
+            .hero p {
+                font-size: 18px;
+                padding: 0 15px;
+            }
+            
+            .section-title {
+                font-size: 32px;
+            }
+            
+            .project-title {
+                font-size: 22px;
+            }
+            
+            .project-content {
+                padding: 20px;
+            }
+            
+            .footer-content h2 {
+                font-size: 24px;
+            }
+        }
+        
+        /* Celulares (até 576px) */
+        @media (max-width: 576px) {
+            .logo {
+                font-size: 24px;
+            }
+            
+            .hero {
+                padding: 50px 0 20px;
+            }
+            
+            .hero h1 {
+                font-size: 28px;
+            }
+            
+            .hero p {
+                font-size: 16px;
+                padding: 0 10px;
+            }
+            
+            .section-title {
+                font-size: 28px;
+                margin-bottom: 40px;
+            }
+            
+            .projects-grid {
+                grid-template-columns: 1fr;
+                gap: 25px;
+            }
+            
+            .project-card {
+                max-width: 100%;
+            }
+            
+            .project-title {
+                font-size: 20px;
+            }
+            
+            .project-description {
+                font-size: 15px;
+            }
+            
+            .footer-content h2 {
+                font-size: 22px;
+            }
+            
+            .footer-content p {
+                font-size: 15px;
+            }
+            
+            .social-links {
+                gap: 15px;
+            }
+            
+            .social-links a {
+                width: 45px;
+                height: 45px;
+                font-size: 20px;
+            }
+            
+            .copyright {
+                font-size: 13px;
+            }
+            
+            /* Ajuste nos elementos decorativos para mobile */
+            .hero::before {
+                width: 200px;
+                height: 200px;
+                top: -100px;
+                right: -80px;
+            }
+            
+            .hero::after {
+                width: 150px;
+                height: 150px;
+                bottom: -80px;
+                left: -60px;
+            }
+        }
+        
+        /* Celulares muito pequenos (até 360px) */
+        @media (max-width: 360px) {
+            .hero h1 {
+                font-size: 24px;
+            }
+            
+            .hero p {
+                font-size: 15px;
+            }
+            
+            .section-title {
+                font-size: 24px;
+            }
+            
+            .project-title {
+                font-size: 18px;
+            }
+            
+            .project-tags {
+                gap: 8px;
+            }
+            
+            .tag {
+                padding: 4px 10px;
+                font-size: 12px;
+            }
+            
+            .project-link {
+                padding: 8px 16px;
+                font-size: 14px;
+            }
+            
+            .container {
+                padding: 0 15px;
+            }
+        }
+        
+        /* Animações */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.8s ease forwards;
+        }
+        
+        .delay-1 { animation-delay: 0.2s; opacity: 0; }
+        .delay-2 { animation-delay: 0.4s; opacity: 0; }
+        .delay-3 { animation-delay: 0.6s; opacity: 0; }
+        
+        /* Melhorias de acessibilidade */
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+        
+        /* Melhoria no foco para acessibilidade */
+        a:focus,
+        button:focus {
+            outline: 2px solid var(--accent);
+            outline-offset: 3px;
+        }
+        
+        /* Prevenir quebra de texto em elementos importantes */
+        .logo,
+        .project-title,
+        .section-title {
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header com Navegação -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <i class="fas fa-code"></i>
+                Mayara Almeida
+            </div>
+            
+            <!-- Navegação Desktop -->
+            <nav class="desktop-nav">
+                <ul>
+                    <li><a href="#inicio">Início</a></li>
+                    <li><a href="#projetos">Projetos</a></li>
+                    <li><a href="#contato">Contato</a></li>
+                </ul>
+            </nav>
+            
+            <!-- Botão Menu Mobile -->
+            <button class="mobile-nav-toggle" id="mobileNavToggle" aria-label="Abrir menu" aria-expanded="false">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <!-- Navegação Mobile -->
+            <nav class="mobile-nav" id="mobileNav">
+                <ul>
+                    <li><a href="#inicio">Início</a></li>
+                    <li><a href="#projetos">Projetos</a></li>
+                    <li><a href="#contato">Contato</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="inicio">
+        <div class="container hero-content">
+            <h1>Mayara Almeida, <span>Desenvolvedora Front End</span></h1>
+            <p>Olá! 😊 <br><br>
+            Sou a Mayara, tenho 29 anos, formada em Análise e Desenvolvimento de Sistemas e apaixonada por tecnologia e aprendizado constante. Atualmente atuo como Operadora de Loja, mas estou em busca da minha primeira oportunidade na área de tecnologia, onde posso colocar meus conhecimentos em prática e continuar crescendo.
+            Quer me conhecer melhor? Vamos conversar! 😉</p>
+        </div>
+    </section>
+
+    <!-- Seção de Projetos -->
+    <section class="projects" id="projetos">
+        <div class="container">
+            <h2 class="section-title">Meus Projetos</h2>
+            
+            <div class="projects-grid">
+                <!-- Projeto 1: Jogo do Mario -->
+                <article class="project-card fade-in">
+                    <div class="project-image">
+                        <img src="./img/mario.jpeg" alt="Jogo do Mario">
+                    </div>
+                    <div class="project-content">
+                        <h3 class="project-title"><i class="fas fa-gamepad"></i> Jogo do Mario</h3>
+                        <div class="project-tags">
+                            <span class="tag">JavaScript</span>
+                            <span class="tag">HTML5</span>
+                            <span class="tag">CSS3</span>
+                        </div>
+                        <p class="project-description">Um jogo interativo inspirado no clássico Mario, desenvolvido com JavaScript e HTML5.</p>
+                        <a href="https://beautiful-valkyrie-87a7c6.netlify.app" class="project-link">Ver Projeto</a>
+                    </div>
+                </article>
+
+                <!-- Projeto 2: Relógio Digital -->
+                <article class="project-card fade-in delay-1">
+                    <div class="project-image">
+                        <img src="./img/relogio digital.jpeg" alt="Relógio Digital">
+                    </div>
+                    <div class="project-content">
+                        <h3 class="project-title"><i class="fas fa-clock"></i> Relógio Digital</h3>
+                        <div class="project-tags">
+                            <span class="tag">HTML</span>
+                            <span class="tag">JavaScript</span>
+                            <span class="tag">CSS3</span>
+                        </div>
+                        <p class="project-description">Relógio digital interativo.</p>
+                        <a href="#" class="project-link">Ver Projeto</a>
+                    </div>
+                </article>
+
+                <!-- Projeto 3: Site -->
+                <article class="project-card fade-in delay-2">
+                    <div class="project-image">
+                        <img src="./img/site.png" alt="Site">
+                    </div>
+                    <div class="project-content">
+                        <h3 class="project-title"><i class="fas fa-laptop-code"></i> Site</h3>
+                        <div class="project-tags">
+                            <span class="tag">HTML5</span>
+                            <span class="tag">CSS3</span>
+                        </div>
+                        <p class="project-description">Site pessoal.</p>
+                        <a href="#" class="project-link">Ver Projeto</a>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contato">
+        <div class="container">
+            <div class="footer-content">
+                <h2>Redes sociais</h2>
+                <p>Entre em contato para me conhecer um pouco mais.</p>
+                
+                <div class="social-links">
+                    <a href="https://github.com/mayaratlt23" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                    <a href="https://www.linkedin.com/in/mayaratalmeida/" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+                
+                <div class="copyright">
+                    <p>&copy; 2026 Mayara Almeida - Desenvolvedora Front End. Todos os direitos reservados.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Menu Mobile Toggle
+        const mobileNavToggle = document.getElementById('mobileNavToggle');
+        const mobileNav = document.getElementById('mobileNav');
+        
+        mobileNavToggle.addEventListener('click', function() {
+            mobileNav.classList.toggle('active');
+            const isExpanded = mobileNav.classList.contains('active');
+            this.setAttribute('aria-expanded', isExpanded);
+            this.innerHTML = isExpanded 
+                ? '<i class="fas fa-times"></i>' 
+                : '<i class="fas fa-bars"></i>';
+        });
+        
+        // Fechar menu mobile ao clicar em um link
+        document.querySelectorAll('.mobile-nav a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileNav.classList.remove('active');
+                mobileNavToggle.setAttribute('aria-expanded', 'false');
+                mobileNavToggle.innerHTML = '<i class="fas fa-bars"></i>';
+            });
+        });
+        
+        // Adiciona efeito de rolagem suave para os links de navegação
+        document.querySelectorAll('nav a, .project-link').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Adiciona animação de fade-in para os cards de projeto ao rolar a página
+        document.addEventListener('DOMContentLoaded', function() {
+            const projectCards = document.querySelectorAll('.project-card');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('fade-in');
+                    }
+                });
+            }, { threshold: 0.1 });
+            
+            projectCards.forEach(card => {
+                observer.observe(card);
+            });
+        });
+        
+        // Efeito interativo no título
+        const title = document.querySelector('.hero h1');
+        title.addEventListener('mouseover', function() {
+            this.style.transform = 'scale(1.05)';
+            this.style.transition = 'transform 0.3s';
+        });
+        
+        title.addEventListener('mouseout', function() {
+            this.style.transform = 'scale(1)';
+        });
+        
+        // Detectar toque em dispositivos móveis e ajustar comportamentos
+        function isTouchDevice() {
+            return 'ontouchstart' in window || navigator.maxTouchPoints > 0;
+        }
+        
+        // Ajustar hover effects para touch devices
+        if (isTouchDevice()) {
+            // Remover alguns efeitos de hover que podem não funcionar bem em touch
+            document.querySelectorAll('.project-card').forEach(card => {
+                card.style.cursor = 'pointer';
+            });
+        }
+    </script>
+</body>
+</html>
